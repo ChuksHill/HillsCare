@@ -4,6 +4,20 @@ import React from "react";
 import HillsCareLogo from "./HillsCareLogo";
 
 export default function LandingFooter() {
+    const [showBackToTop, setShowBackToTop] = React.useState(false);
+
+    React.useEffect(() => {
+        const handleScroll = () => {
+            setShowBackToTop(window.scrollY > 280);
+        };
+
+        handleScroll();
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
     const footerStyle: React.CSSProperties = {
         backgroundColor: "#0a1f44",
         padding: "80px 2rem 40px",
@@ -25,13 +39,6 @@ export default function LandingFooter() {
 
     const brandColStyle: React.CSSProperties = {
         gridColumn: "span 2",
-    };
-
-    const brandTitleStyle: React.CSSProperties = {
-        fontSize: "1.5rem",
-        fontWeight: 800,
-        marginBottom: "1rem",
-        color: "#fff",
     };
 
     const brandDescStyle: React.CSSProperties = {
@@ -73,7 +80,38 @@ export default function LandingFooter() {
         fontSize: "0.85rem",
         color: "#b0c4de",
         flexWrap: "wrap",
-        gap: "1rem",
+        gap: "0.75rem 2rem",
+    };
+
+    const legalLinksStyle: React.CSSProperties = {
+        display: "flex",
+        gap: "2rem",
+        alignItems: "center",
+    };
+
+    const backToTopStyle: React.CSSProperties = {
+        position: "fixed",
+        right: "20px",
+        bottom: "24px",
+        width: "44px",
+        height: "44px",
+        borderRadius: "999px",
+        border: "1px solid rgba(176, 196, 222, 0.25)",
+        backgroundColor: "#0a1f44",
+        color: "#fff",
+        fontSize: "1.2rem",
+        fontWeight: 800,
+        lineHeight: 1,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        cursor: "pointer",
+        boxShadow: "0 10px 20px rgba(10, 31, 68, 0.35)",
+        opacity: showBackToTop ? 1 : 0,
+        transform: showBackToTop ? "translateY(0)" : "translateY(10px)",
+        transition: "opacity 0.25s ease, transform 0.25s ease",
+        pointerEvents: showBackToTop ? "auto" : "none",
+        zIndex: 1200,
     };
 
     return (
@@ -106,11 +144,21 @@ export default function LandingFooter() {
 
             <div style={bottomStyle}>
                 <p>&copy; {new Date().getFullYear()} HillsCare HMS. All rights reserved.</p>
-                <div style={{ display: "flex", gap: "2rem" }}>
+                <div style={legalLinksStyle}>
                     <a href="#" style={linkStyle}>Privacy Policy</a>
                     <a href="#" style={linkStyle}>Terms of Service</a>
                 </div>
             </div>
+
+            <button
+                type="button"
+                onClick={scrollToTop}
+                style={backToTopStyle}
+                aria-label="Back to top"
+                title="Back to top"
+            >
+                ^
+            </button>
         </footer>
     );
 }
