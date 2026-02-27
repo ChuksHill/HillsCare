@@ -19,6 +19,9 @@ export default function AuthModal({ isOpen, onClose, initialView = "signin" }: A
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [showSignInPassword, setShowSignInPassword] = useState(false);
+    const [showSignUpPassword, setShowSignUpPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     if (!isOpen) return null;
 
@@ -184,6 +187,55 @@ export default function AuthModal({ isOpen, onClose, initialView = "signin" }: A
         outline: "none",
     };
 
+    const passwordInputStyle: React.CSSProperties = {
+        ...inputStyle,
+        paddingRight: "3rem",
+        width: "100%",
+        boxSizing: "border-box",
+    };
+
+    const passwordFieldStyle: React.CSSProperties = {
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        width: "100%",
+    };
+
+    const passwordToggleStyle: React.CSSProperties = {
+        position: "absolute",
+        right: "0.75rem",
+        top: "50%",
+        transform: "translateY(-50%)",
+        border: "none",
+        background: "transparent",
+        padding: "0.25rem",
+        cursor: "pointer",
+        color: "#4f677a",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+    };
+
+    const renderPasswordEye = (isVisible: boolean) => {
+        if (isVisible) {
+            return (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 3L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M10.6 10.6C10.2 11 10 11.5 10 12C10 13.1 10.9 14 12 14C12.5 14 13 13.8 13.4 13.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M9.4 5.1C10.2 4.8 11.1 4.6 12 4.6C16.5 4.6 20 9 21 12C20.5 13.6 19.5 15.1 18.2 16.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M14.1 18.7C13.4 18.9 12.7 19 12 19C7.5 19 4 14.6 3 12C3.6 10.3 4.7 8.7 6.2 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+            );
+        }
+
+        return (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M1.5 12C3.3 8.4 7.2 5.5 12 5.5C16.8 5.5 20.7 8.4 22.5 12C20.7 15.6 16.8 18.5 12 18.5C7.2 18.5 3.3 15.6 1.5 12Z" stroke="currentColor" strokeWidth="2" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
+            </svg>
+        );
+    };
+
     const primaryBtnStyle: React.CSSProperties = {
         backgroundColor: isLoading ? "#4f677a" : "#0056b3",
         color: "#fff",
@@ -238,14 +290,24 @@ export default function AuthModal({ isOpen, onClose, initialView = "signin" }: A
                 </div>
                 <div style={inputGroupStyle}>
                     <label style={labelStyle}>Password</label>
-                    <input
-                        type="password"
-                        placeholder="••••••••"
-                        style={inputStyle}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
+                    <div style={passwordFieldStyle}>
+                        <input
+                            type={showSignInPassword ? "text" : "password"}
+                            placeholder="Enter password"
+                            style={passwordInputStyle}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowSignInPassword((prev) => !prev)}
+                            style={passwordToggleStyle}
+                            aria-label={showSignInPassword ? "Hide password" : "Show password"}
+                        >
+                            {renderPasswordEye(showSignInPassword)}
+                        </button>
+                    </div>
                 </div>
                 <button
                     type="submit"
@@ -260,7 +322,7 @@ export default function AuthModal({ isOpen, onClose, initialView = "signin" }: A
                     Forgot Password?
                 </button>
                 <div style={{ color: "#4f677a" }}>
-                    Don't have an account?{" "}
+                    Don&apos;t have an account?{" "}
                     <button type="button" style={linkStyle} onClick={() => setView("signup")}>
                         Create Account
                     </button>
@@ -306,25 +368,45 @@ export default function AuthModal({ isOpen, onClose, initialView = "signin" }: A
                             </span>
                         )}
                     </div>
-                    <input
-                        type="password"
-                        placeholder="••••••••"
-                        style={inputStyle}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
+                    <div style={passwordFieldStyle}>
+                        <input
+                            type={showSignUpPassword ? "text" : "password"}
+                            placeholder="Create a password"
+                            style={passwordInputStyle}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowSignUpPassword((prev) => !prev)}
+                            style={passwordToggleStyle}
+                            aria-label={showSignUpPassword ? "Hide password" : "Show password"}
+                        >
+                            {renderPasswordEye(showSignUpPassword)}
+                        </button>
+                    </div>
                 </div>
                 <div style={inputGroupStyle}>
                     <label style={labelStyle}>Confirm Password</label>
-                    <input
-                        type="password"
-                        placeholder="••••••••"
-                        style={inputStyle}
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
-                    />
+                    <div style={passwordFieldStyle}>
+                        <input
+                            type={showConfirmPassword ? "text" : "password"}
+                            placeholder="Confirm password"
+                            style={passwordInputStyle}
+                            value={confirmPassword}
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            required
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setShowConfirmPassword((prev) => !prev)}
+                            style={passwordToggleStyle}
+                            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                        >
+                            {renderPasswordEye(showConfirmPassword)}
+                        </button>
+                    </div>
                 </div>
                 <button
                     type="submit"
@@ -353,7 +435,7 @@ export default function AuthModal({ isOpen, onClose, initialView = "signin" }: A
             <h2 style={titleStyle}>Reset Password</h2>
             {message && <div style={alertStyle}>{message.text}</div>}
             <p style={{ textAlign: "center", color: "#4f677a", fontSize: "0.95rem", lineHeight: 1.6 }}>
-                Enter your registered email and we'll send you a link to reset your password.
+                Enter your registered email and we&apos;ll send you a link to reset your password.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                 <div style={inputGroupStyle}>
