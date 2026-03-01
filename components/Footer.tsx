@@ -18,14 +18,22 @@ export default function LandingFooter() {
 
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
+    const linkStyle: React.CSSProperties = {
+        color: "hsl(var(--muted-foreground))",
+        textDecoration: "none",
+        fontSize: "0.9rem",
+        transition: "color 0.2s ease",
+    };
+
     const footerStyle: React.CSSProperties = {
-        backgroundColor: "#0a1f44",
+        backgroundColor: "hsl(var(--muted))",
         padding: "80px 2rem 40px",
-        color: "#fff",
+        color: "hsl(var(--foreground))",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         marginTop: "auto",
+        borderTop: "1px solid hsl(var(--border))",
     };
 
     const containerStyle: React.CSSProperties = {
@@ -44,7 +52,7 @@ export default function LandingFooter() {
     const brandDescStyle: React.CSSProperties = {
         fontSize: "0.95rem",
         lineHeight: 1.6,
-        color: "#b0c4de",
+        color: "hsl(var(--muted-foreground))",
         maxWidth: "320px",
     };
 
@@ -60,25 +68,19 @@ export default function LandingFooter() {
         marginBottom: "0.5rem",
         textTransform: "uppercase",
         letterSpacing: "0.05em",
-    };
-
-    const linkStyle: React.CSSProperties = {
-        color: "#b0c4de",
-        textDecoration: "none",
-        fontSize: "0.9rem",
-        transition: "color 0.2s ease",
+        color: "hsl(var(--foreground))",
     };
 
     const bottomStyle: React.CSSProperties = {
         width: "100%",
         maxWidth: "1160px",
-        borderTop: "1px solid rgba(176, 196, 222, 0.1)",
+        borderTop: "1px solid hsl(var(--border))",
         paddingTop: "30px",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
         fontSize: "0.85rem",
-        color: "#b0c4de",
+        color: "hsl(var(--muted-foreground))",
         flexWrap: "wrap",
         gap: "0.75rem 2rem",
     };
@@ -96,9 +98,9 @@ export default function LandingFooter() {
         width: "44px",
         height: "44px",
         borderRadius: "999px",
-        border: "1px solid rgba(176, 196, 222, 0.25)",
-        backgroundColor: "#0a1f44",
-        color: "#fff",
+        border: "1px solid hsl(var(--border))",
+        backgroundColor: "hsl(var(--background))",
+        color: "hsl(var(--foreground))",
         fontSize: "1.2rem",
         fontWeight: 800,
         lineHeight: 1,
@@ -106,7 +108,7 @@ export default function LandingFooter() {
         alignItems: "center",
         justifyContent: "center",
         cursor: "pointer",
-        boxShadow: "0 10px 20px rgba(10, 31, 68, 0.35)",
+        boxShadow: "0 10px 20px rgba(0, 0, 0, 0.1)",
         opacity: showBackToTop ? 1 : 0,
         transform: showBackToTop ? "translateY(0)" : "translateY(10px)",
         transition: "opacity 0.25s ease, transform 0.25s ease",
@@ -118,7 +120,7 @@ export default function LandingFooter() {
         <footer style={footerStyle}>
             <div style={containerStyle}>
                 <div style={brandColStyle}>
-                    <HillsCareLogo variant="dark" />
+                    <HillsCareLogo />
                     <p style={brandDescStyle}>
                         Modern Hospital Management System designed to bridge the gap between
                         clinical care and administrative excellence.

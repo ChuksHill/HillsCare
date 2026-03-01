@@ -9,8 +9,8 @@ export default function LandingHero() {
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
-        backgroundColor: "#f2f8ff",
-        background: "radial-gradient(circle at 10% -5%, #d8ebff 0, transparent 40%), radial-gradient(circle at 90% 20%, #d7fff8 0, transparent 35%), #f2f8ff",
+        backgroundColor: "hsl(var(--hero-bg))",
+        background: "radial-gradient(circle at 10% -5%, hsl(var(--hero-gradient-1)) 0, transparent 40%), radial-gradient(circle at 90% 20%, hsl(var(--hero-gradient-2)) 0, transparent 35%), hsl(var(--hero-bg))",
         minHeight: "80vh",
         justifyContent: "center",
     };
@@ -24,7 +24,7 @@ export default function LandingHero() {
         fontSize: "0.85rem",
         textTransform: "uppercase",
         letterSpacing: "0.15em",
-        color: "#0f8f82",
+        color: "#10b981", // Accent Green
         fontWeight: 700,
         marginBottom: "1rem",
     };
@@ -32,7 +32,7 @@ export default function LandingHero() {
     const titleStyle: React.CSSProperties = {
         fontSize: "clamp(2.5rem, 5vw, 4rem)",
         fontWeight: 800,
-        color: "#0f2233",
+        color: "hsl(var(--foreground))",
         lineHeight: 1.1,
         marginBottom: "1.5rem",
         fontFamily: "var(--font-space-grotesk), sans-serif",
@@ -40,7 +40,7 @@ export default function LandingHero() {
 
     const subtitleStyle: React.CSSProperties = {
         fontSize: "clamp(1.1rem, 2vw, 1.25rem)",
-        color: "#4f677a",
+        color: "hsl(var(--muted-foreground))",
         lineHeight: 1.6,
         marginBottom: "2.5rem",
     };
@@ -53,26 +53,26 @@ export default function LandingHero() {
     };
 
     const primaryBtnStyle: React.CSSProperties = {
-        backgroundColor: "#0056b3",
-        color: "#fff",
+        backgroundColor: "hsl(var(--primary))",
+        color: "hsl(var(--primary-foreground))",
         padding: "0.8rem 2rem",
-        borderRadius: "0.85rem",
+        borderRadius: "var(--radius)",
         textDecoration: "none",
         fontWeight: 700,
         fontSize: "1rem",
-        boxShadow: "0 8px 20px rgba(0, 86, 179, 0.25)",
+        boxShadow: "0 8px 20px hsla(var(--primary) / 0.25)",
         transition: "transform 0.2s ease",
     };
 
     const secondaryBtnStyle: React.CSSProperties = {
-        backgroundColor: "#fff",
-        color: "#0056b3",
+        backgroundColor: "hsl(var(--background))",
+        color: "hsl(var(--primary))",
         padding: "0.8rem 2rem",
-        borderRadius: "0.85rem",
+        borderRadius: "var(--radius)",
         textDecoration: "none",
         fontWeight: 700,
         fontSize: "1rem",
-        border: "1px solid #cfe0f1",
+        border: "1px solid hsl(var(--border))",
         transition: "transform 0.2s ease",
     };
 
@@ -82,7 +82,7 @@ export default function LandingHero() {
                 <p style={eyebrowStyle}>Hospital Management Excellence</p>
                 <h1 style={titleStyle}>
                     Unified Care, <br />
-                    <span style={{ color: "#0056b3" }}>Simplified Operations.</span>
+                    <span style={{ color: "hsl(var(--primary))" }}>Simplified Operations.</span>
                 </h1>
                 <p style={subtitleStyle}>
                     Empower your medical facility with a secure, integrated platform for

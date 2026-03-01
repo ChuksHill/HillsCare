@@ -1,16 +1,25 @@
-﻿/* ---------------------------------------
-   Tailwind Base Layers
----------------------------------------- */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+﻿@import "tailwindcss";
 
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
 
-/* ---------------------------------------
-   CSS Variables (Design System Tokens)
----------------------------------------- */
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --radius-xl: 0.75rem;
+}
+
 :root {
-  /* Colors */
   --background: 0 0% 100%;
   --foreground: 222 47% 11%;
 
@@ -26,14 +35,14 @@
   --destructive: 0 84% 60%;
   --destructive-foreground: 210 40% 98%;
 
-  /* Radius */
+  /* Custom Hero HSL values */
+  --hero-bg: 210 100% 98%;
+  --hero-gradient-1: 210 100% 93%;
+  --hero-gradient-2: 168 100% 92%;
+
   --radius: 0.75rem;
 }
 
-
-/* ---------------------------------------
-   Dark Mode
----------------------------------------- */
 .dark {
   --background: 222 47% 11%;
   --foreground: 210 40% 98%;
@@ -49,57 +58,37 @@
 
   --destructive: 0 63% 31%;
   --destructive-foreground: 210 40% 98%;
+
+  /* Dark Hero HSL values */
+  --hero-bg: 222 47% 11%;
+  --hero-gradient-1: 222 47% 15%;
+  --hero-gradient-2: 168 100% 10%;
 }
 
-
-/* ---------------------------------------
-   Base Layer Styling
----------------------------------------- */
 @layer base {
   * {
-    @apply border-border;
-  }
-
-  html {
-    scroll-behavior: smooth;
+    border-color: hsl(var(--border));
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
-
-  button {
-    @apply focus:outline-none focus:ring-2 focus:ring-primary/50;
-  }
-
-  input,
-  textarea,
-  select {
-    @apply bg-background border border-input rounded-md px-3 py-2 text-sm;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
+@keyframes pulse-slow {
 
-/* ---------------------------------------
-   Reusable Component Layer
----------------------------------------- */
-@layer components {
-  .container-page {
-    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  0%,
+  100% {
+    opacity: 1;
   }
 
-  .card {
-    @apply bg-background border border-border rounded-xl shadow-sm p-6;
+  50% {
+    opacity: 0.8;
   }
 }
 
-
-/* ---------------------------------------
-   Utilities
----------------------------------------- */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

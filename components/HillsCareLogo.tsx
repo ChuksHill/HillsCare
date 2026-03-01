@@ -3,16 +3,13 @@
 import React from "react";
 
 interface LogoProps {
-    variant?: "light" | "dark";
     showText?: boolean;
 }
 
-export default function HillsCareLogo({ variant = "light", showText = true }: LogoProps) {
-    const isDark = variant === "dark";
-
-    const iconColor = "#0056b3";
+export default function HillsCareLogo({ showText = true }: LogoProps) {
+    const iconColor = "hsl(var(--primary))";
     const accentColor = "#10b981"; // Vibrant Emerald Green
-    const textColor = isDark ? "#ffffff" : "#0f2233"; // High contrast text
+    const textColor = "hsl(var(--foreground))";
 
     const containerStyle: React.CSSProperties = {
         display: "flex",
@@ -49,10 +46,10 @@ export default function HillsCareLogo({ variant = "light", showText = true }: Lo
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
             >
-                <rect width="32" height="32" rx="8" fill={isDark ? "rgba(255,255,255,0.15)" : "#e6f7ff"} />
+                <rect width="32" height="32" rx="8" fill="hsl(var(--muted))" />
                 <path
                     d="M16 8V24M8 16H24"
-                    stroke={isDark ? "#ffffff" : iconColor}
+                    stroke="hsl(var(--foreground))"
                     strokeWidth="4"
                     strokeLinecap="round"
                 />

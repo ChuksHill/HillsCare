@@ -28,7 +28,7 @@ const features = [
 export default function LandingFeatures() {
     const sectionStyle: React.CSSProperties = {
         padding: "100px 2rem",
-        backgroundColor: "#fff",
+        backgroundColor: "hsl(var(--background))",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -47,14 +47,14 @@ export default function LandingFeatures() {
     const titleStyle: React.CSSProperties = {
         fontSize: "clamp(2rem, 3.5vw, 2.5rem)",
         fontWeight: 800,
-        color: "#0f2233",
+        color: "hsl(var(--foreground))",
         marginBottom: "1rem",
         fontFamily: "var(--font-space-grotesk), sans-serif",
     };
 
     const subtitleStyle: React.CSSProperties = {
         fontSize: "1.1rem",
-        color: "#4f677a",
+        color: "hsl(var(--muted-foreground))",
         maxWidth: "800px", // Increased to allow more room for expanded text
         margin: "0", // Align with title
     };
@@ -81,26 +81,26 @@ export default function LandingFeatures() {
 
     const iconStyle: React.CSSProperties = {
         fontSize: "2.5rem",
-        backgroundColor: "#f2f8ff",
+        backgroundColor: "hsl(var(--muted))",
         width: "60px",
         height: "60px",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: "1rem",
-        border: "1px solid #cfe0f1",
+        borderRadius: "var(--radius)",
+        border: "1px solid hsl(var(--border))",
     };
 
     const cardTitleStyle: React.CSSProperties = {
         fontSize: "1.5rem",
         fontWeight: 700,
-        color: "#0f2233",
+        color: "hsl(var(--foreground))",
         fontFamily: "var(--font-space-grotesk), sans-serif",
     };
 
     const cardDescStyle: React.CSSProperties = {
         fontSize: "1.15rem",
-        color: "#4f677a",
+        color: "hsl(var(--muted-foreground))",
         lineHeight: 1.8,
         marginLeft: "calc(60px + 1.25rem)", // Indent description to align with title after icon
         maxWidth: "800px", // Align with subtitle
@@ -115,7 +115,7 @@ export default function LandingFeatures() {
                         A unified suite of clinical modules built for modern hospitals.
                     </p>
                 </div>
-
+                118:
                 <div style={listStyle}>
                     {features.map((feature, idx) => (
                         <div

@@ -23,7 +23,7 @@ const details = [
 export default function About() {
     const sectionStyle: React.CSSProperties = {
         padding: "100px 2rem",
-        backgroundColor: "#fff",
+        backgroundColor: "hsl(var(--background))",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -42,14 +42,14 @@ export default function About() {
     const titleStyle: React.CSSProperties = {
         fontSize: "clamp(2rem, 3.5vw, 2.5rem)",
         fontWeight: 800,
-        color: "#0f2233",
+        color: "hsl(var(--foreground))",
         marginBottom: "1rem",
         fontFamily: "var(--font-space-grotesk), sans-serif",
     };
 
     const subtitleStyle: React.CSSProperties = {
         fontSize: "1.1rem",
-        color: "#4f677a",
+        color: "hsl(var(--muted-foreground))",
         maxWidth: "800px",
         margin: "0",
     };
@@ -63,14 +63,14 @@ export default function About() {
 
     const cardStyle: React.CSSProperties = {
         padding: "3rem 2.5rem",
-        borderRadius: "1.5rem",
-        backgroundColor: "#f2f8ff",
-        border: "1px solid #cfe0f1",
+        borderRadius: "var(--radius)",
+        backgroundColor: "hsl(var(--muted))",
+        border: "1px solid hsl(var(--border))",
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
         display: "flex",
         flexDirection: "column",
         gap: "1.5rem",
-        boxShadow: "0 4px 20px rgba(0, 86, 179, 0.03)",
+        boxShadow: "0 4px 20px hsla(var(--primary) / 0.03)",
     };
 
     const iconStyle: React.CSSProperties = {
@@ -81,13 +81,13 @@ export default function About() {
     const cardTitleStyle: React.CSSProperties = {
         fontSize: "1.5rem",
         fontWeight: 700,
-        color: "#0f2233",
+        color: "hsl(var(--foreground))",
         fontFamily: "var(--font-space-grotesk), sans-serif",
     };
 
     const cardDescStyle: React.CSSProperties = {
         fontSize: "1.1rem",
-        color: "#4f677a",
+        color: "hsl(var(--muted-foreground))",
         lineHeight: 1.7,
     };
 

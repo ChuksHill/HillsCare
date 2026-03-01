@@ -193,20 +193,20 @@ const formatCurrency = (value: number): string => {
 
 const getStatusColor = (status: Hospital['status']): string => {
   const colors = {
-    optimal: 'border-l-4 border-l-green-500 bg-gradient-to-r from-green-50 to-white',
-    stable: 'border-l-4 border-l-blue-500 bg-gradient-to-r from-blue-50 to-white',
-    warning: 'border-l-4 border-l-yellow-500 bg-gradient-to-r from-yellow-50 to-white',
-    critical: 'border-l-4 border-l-red-500 bg-gradient-to-r from-red-50 to-white animate-pulse-slow'
+    optimal: 'border-l-4 border-l-green-500 bg-linear-to-r from-green-500/10 to-transparent',
+    stable: 'border-l-4 border-l-blue-500 bg-linear-to-r from-blue-500/10 to-transparent',
+    warning: 'border-l-4 border-l-yellow-500 bg-linear-to-r from-yellow-500/10 to-transparent',
+    critical: 'border-l-4 border-l-red-500 bg-linear-to-r from-red-500/10 to-transparent animate-pulse-slow'
   };
   return colors[status];
 };
 
 const getStatusBadge = (status: Hospital['status']): string => {
   const badges = {
-    optimal: 'bg-green-100 text-green-700 border-green-200',
-    stable: 'bg-blue-100 text-blue-700 border-blue-200',
-    warning: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-    critical: 'bg-red-100 text-red-700 border-red-200'
+    optimal: 'bg-green-500/10 text-green-600 border-green-500/20',
+    stable: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+    warning: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/20',
+    critical: 'bg-red-500/10 text-red-600 border-red-500/20'
   };
   return badges[status];
 };
@@ -224,7 +224,7 @@ const SystemStatusBar = memo(() => {
   };
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-slate-200 
+    <div className="bg-background/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-border 
                     flex flex-wrap gap-6 lg:gap-8 xl:gap-12 items-center justify-between">
       <StatusItem label="System Health" value={`${metrics.uptime}% Uptime`} status="healthy" />
       <StatusItem label="API Latency" value={`${metrics.apiLatency}ms`} />
@@ -240,11 +240,11 @@ SystemStatusBar.displayName = 'SystemStatusBar';
 
 const StatusItem = memo(({ label, value, status }: { label: string; value: string; status?: string }) => (
   <div className="flex flex-col">
-    <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">{label}</span>
+    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{label}</span>
     <span className={`text-sm lg:text-base font-semibold flex items-center gap-2
-      ${status === 'healthy' ? 'text-green-600' : 
-        status === 'warning' ? 'text-yellow-600' : 
-        status === 'optimal' ? 'text-blue-600' : 'text-slate-900'}`}>
+      ${status === 'healthy' ? 'text-green-500' :
+        status === 'warning' ? 'text-yellow-500' :
+          status === 'optimal' ? 'text-blue-500' : 'text-foreground'}`}>
       {status === 'healthy' && <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />}
       {value}
     </span>
@@ -254,18 +254,18 @@ const StatusItem = memo(({ label, value, status }: { label: string; value: strin
 StatusItem.displayName = 'StatusItem';
 
 const KPICard = memo(({ icon, label, value, trend, trendValue, trendDirection }: any) => (
-  <div className="bg-white rounded-xl p-4 lg:p-5 shadow-sm border border-slate-200 
+  <div className="bg-background rounded-xl p-4 lg:p-5 shadow-sm border border-border 
                   hover:shadow-md transition-all duration-200 hover:-translate-y-0.5
                   group cursor-pointer">
     <div className="flex items-start gap-3">
       <span className="text-2xl lg:text-3xl group-hover:scale-110 transition-transform">{icon}</span>
       <div className="flex-1 min-w-0">
-        <p className="text-xs lg:text-sm text-slate-500 uppercase tracking-wider truncate">{label}</p>
-        <h2 className="text-xl lg:text-2xl xl:text-3xl font-bold text-slate-900 truncate">{value}</h2>
+        <p className="text-xs lg:text-sm text-muted-foreground uppercase tracking-wider truncate">{label}</p>
+        <h2 className="text-xl lg:text-2xl xl:text-3xl font-bold text-foreground truncate">{value}</h2>
         {trend && (
           <p className={`text-xs lg:text-sm font-medium flex items-center gap-1
-            ${trendDirection === 'up' ? 'text-green-600' : 
-              trendDirection === 'down' ? 'text-red-600' : 'text-slate-500'}`}>
+            ${trendDirection === 'up' ? 'text-green-500' :
+              trendDirection === 'down' ? 'text-red-500' : 'text-muted-foreground'}`}>
             <span>{trendDirection === 'up' ? '↑' : trendDirection === 'down' ? '↓' : '→'}</span>
             {trendValue} {trend}
           </p>
@@ -278,26 +278,26 @@ const KPICard = memo(({ icon, label, value, trend, trendValue, trendDirection }:
 KPICard.displayName = 'KPICard';
 
 const RegionCard = memo(({ region, selected, onClick }: { region: Region; selected: boolean; onClick: () => void }) => (
-  <div 
+  <div
     className={`p-3 lg:p-4 rounded-xl cursor-pointer transition-all duration-200
-                ${selected 
-                  ? 'bg-blue-50 border-2 border-blue-500 shadow-md scale-[1.02]' 
-                  : 'bg-slate-50 border-2 border-transparent hover:bg-slate-100 hover:scale-[1.01]'}`}
+                ${selected
+        ? 'bg-primary/10 border-2 border-primary shadow-md scale-[1.02]'
+        : 'bg-muted/50 border-2 border-transparent hover:bg-muted hover:scale-[1.01]'}`}
     onClick={onClick}
   >
-    <h4 className="font-semibold text-slate-900 text-sm lg:text-base mb-1 lg:mb-2">{region.name}</h4>
-    <div className="flex gap-2 lg:gap-3 text-xs lg:text-sm text-slate-600 mb-2 lg:mb-3">
+    <h4 className="font-semibold text-foreground text-sm lg:text-base mb-1 lg:mb-2">{region.name}</h4>
+    <div className="flex gap-2 lg:gap-3 text-xs lg:text-sm text-muted-foreground mb-2 lg:mb-3">
       <span>{region.hospitals} hosp</span>
       <span>{region.beds} beds</span>
     </div>
     <div className="flex items-center gap-2">
-      <div className="flex-1 h-1.5 lg:h-2 bg-slate-200 rounded-full overflow-hidden">
-        <div 
-          className="h-full bg-blue-600 rounded-full transition-all duration-500 ease-out"
+      <div className="flex-1 h-1.5 lg:h-2 bg-muted rounded-full overflow-hidden">
+        <div
+          className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
           style={{ width: `${region.occupancy}%` }}
         />
       </div>
-      <span className="text-xs font-semibold text-blue-600 min-w-[40px] text-right">
+      <span className="text-xs font-semibold text-primary min-w-[40px] text-right">
         {region.occupancy}%
       </span>
     </div>
@@ -311,9 +311,9 @@ const HospitalCard = memo(({ hospital, onClick }: { hospital: Hospital; onClick:
   const warningAlerts = hospital.alerts.filter(a => a.type === 'warning').length;
 
   return (
-    <div 
-      className={`bg-white rounded-xl lg:rounded-2xl p-4 lg:p-5 xl:p-6 shadow-sm 
-                  border border-slate-200 hover:shadow-xl transform hover:-translate-y-1 
+    <div
+      className={`bg-background rounded-xl lg:rounded-2xl p-4 lg:p-5 xl:p-6 shadow-sm 
+                  border border-border hover:shadow-xl transform hover:-translate-y-1 
                   transition-all duration-300 cursor-pointer group
                   ${getStatusColor(hospital.status)}`}
       onClick={onClick}
@@ -321,29 +321,28 @@ const HospitalCard = memo(({ hospital, onClick }: { hospital: Hospital; onClick:
       {/* Header */}
       <div className="flex justify-between items-start mb-2 lg:mb-3">
         <div className="flex items-center gap-1.5 lg:gap-2 flex-wrap">
-          <span className={`w-2 h-2 rounded-full ${
-            hospital.status === 'critical' ? 'bg-red-500 animate-pulse' :
+          <span className={`w-2 h-2 rounded-full ${hospital.status === 'critical' ? 'bg-red-500 animate-pulse' :
             hospital.status === 'warning' ? 'bg-yellow-500' :
-            hospital.status === 'optimal' ? 'bg-green-500' : 'bg-blue-500'
-          }`} />
-          <span className="text-xs px-2 py-0.5 lg:px-2.5 lg:py-1 bg-slate-100 text-slate-600 
-                         rounded-full border border-slate-200 whitespace-nowrap">
+              hospital.status === 'optimal' ? 'bg-green-500' : 'bg-blue-500'
+            }`} />
+          <span className="text-xs px-2 py-0.5 lg:px-2.5 lg:py-1 bg-muted text-muted-foreground 
+                         rounded-full border border-border whitespace-nowrap">
             {hospital.type}
           </span>
           {(criticalAlerts > 0 || warningAlerts > 0) && (
-            <span className="text-xs px-2 py-0.5 lg:px-2.5 lg:py-1 bg-red-50 text-red-600 
-                           rounded-full border border-red-200 font-medium animate-pulse-slow">
+            <span className="text-xs px-2 py-0.5 lg:px-2.5 lg:py-1 bg-red-500/10 text-red-500 
+                           rounded-full border border-red-500/20 font-medium animate-pulse-slow">
               {criticalAlerts > 0 ? `${criticalAlerts} critical` : `${warningAlerts} warning`}
             </span>
           )}
         </div>
-        <span className="text-xs text-slate-400 whitespace-nowrap ml-2">{hospital.lastUpdated}</span>
+        <span className="text-xs text-muted-foreground whitespace-nowrap ml-2">{hospital.lastUpdated}</span>
       </div>
-      
+
       {/* Hospital Info */}
-      <h3 className="text-base lg:text-lg font-bold text-slate-900 mb-0.5 truncate">{hospital.name}</h3>
-      <p className="text-xs lg:text-sm text-slate-600 mb-3 lg:mb-4 truncate">{hospital.location}</p>
-      
+      <h3 className="text-base lg:text-lg font-bold text-foreground mb-0.5 truncate">{hospital.name}</h3>
+      <p className="text-xs lg:text-sm text-muted-foreground mb-3 lg:mb-4 truncate">{hospital.location}</p>
+
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-3 mb-3 lg:mb-4">
         <MetricItem label="Beds" value={hospital.beds} />
@@ -354,13 +353,13 @@ const HospitalCard = memo(({ hospital, onClick }: { hospital: Hospital; onClick:
 
       {/* Progress Bar */}
       <div className="mb-3 lg:mb-4">
-        <div className="flex justify-between text-xs text-slate-600 mb-1">
+        <div className="flex justify-between text-xs text-muted-foreground mb-1">
           <span>Capacity</span>
           <span className="font-semibold">{hospital.occupancy}%</span>
         </div>
-        <div className="h-1.5 lg:h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div 
-            className="h-full bg-blue-600 rounded-full transition-all duration-500 ease-out"
+        <div className="h-1.5 lg:h-2 bg-muted rounded-full overflow-hidden">
+          <div
+            className="h-full bg-primary rounded-full transition-all duration-500 ease-out"
             style={{ width: `${hospital.occupancy}%` }}
           />
         </div>
@@ -368,28 +367,28 @@ const HospitalCard = memo(({ hospital, onClick }: { hospital: Hospital; onClick:
 
       {/* Quick Stats */}
       <div className="flex gap-3 lg:gap-4 mb-3 lg:mb-4 text-xs lg:text-sm">
-        <span className="text-slate-600 flex items-center gap-1">
+        <span className="text-muted-foreground flex items-center gap-1">
           <span className="text-base">⏱️</span> ER: {hospital.erWaitTime}min
         </span>
-        <span className="text-slate-600 flex items-center gap-1">
+        <span className="text-muted-foreground flex items-center gap-1">
           <span className="text-base">💰</span> {formatCurrency(hospital.revenue)}
         </span>
       </div>
 
       {/* Alert Preview */}
       {hospital.alerts.length > 0 && (
-        <div className="bg-slate-50 rounded-lg p-2 lg:p-3 mb-3 lg:mb-4 border border-slate-200">
+        <div className="bg-muted/30 rounded-lg p-2 lg:p-3 mb-3 lg:mb-4 border border-border">
           {hospital.alerts.slice(0, 2).map((alert, idx) => (
             <div key={idx} className="flex items-center gap-1.5 lg:gap-2 text-xs mb-1 last:mb-0">
               <span className="text-base">
                 {alert.type === 'critical' ? '🔴' : alert.type === 'warning' ? '🟡' : '🔵'}
               </span>
-              <span className="flex-1 text-slate-700 truncate">{alert.message}</span>
-              <span className="text-slate-400 whitespace-nowrap">{alert.time}</span>
+              <span className="flex-1 text-muted-foreground truncate">{alert.message}</span>
+              <span className="text-muted-foreground whitespace-nowrap opacity-60">{alert.time}</span>
             </div>
           ))}
           {hospital.alerts.length > 2 && (
-            <p className="text-xs text-blue-600 text-center mt-1 font-medium">
+            <p className="text-xs text-primary text-center mt-1 font-medium">
               +{hospital.alerts.length - 2} more alerts
             </p>
           )}
@@ -398,17 +397,17 @@ const HospitalCard = memo(({ hospital, onClick }: { hospital: Hospital; onClick:
 
       {/* Actions */}
       <div className="flex gap-1.5 lg:gap-2">
-        <button className="flex-1 px-3 lg:px-4 py-1.5 lg:py-2 bg-slate-100 text-slate-700 
-                         rounded-lg text-xs lg:text-sm font-medium hover:bg-slate-200 
+        <button className="flex-1 px-3 lg:px-4 py-1.5 lg:py-2 bg-muted text-foreground 
+                         rounded-lg text-xs lg:text-sm font-medium hover:bg-muted/80 
                          transition-colors duration-200">
           View Details
         </button>
-        <button className="w-8 h-8 lg:w-9 lg:h-9 bg-slate-100 text-slate-700 rounded-lg 
-                         hover:bg-slate-200 transition-colors duration-200 flex items-center justify-center">
+        <button className="w-8 h-8 lg:w-9 lg:h-9 bg-muted text-foreground rounded-lg 
+                         hover:bg-muted/80 transition-colors duration-200 flex items-center justify-center">
           📊
         </button>
-        <button className="w-8 h-8 lg:w-9 lg:h-9 bg-slate-100 text-slate-700 rounded-lg 
-                         hover:bg-slate-200 transition-colors duration-200 flex items-center justify-center">
+        <button className="w-8 h-8 lg:w-9 lg:h-9 bg-muted text-foreground rounded-lg 
+                         hover:bg-muted/80 transition-colors duration-200 flex items-center justify-center">
           ⚙️
         </button>
       </div>
@@ -420,8 +419,8 @@ HospitalCard.displayName = 'HospitalCard';
 
 const MetricItem = memo(({ label, value }: { label: string; value: string | number }) => (
   <div>
-    <p className="text-xs text-slate-500">{label}</p>
-    <p className="text-sm lg:text-base font-semibold text-slate-900">{value}</p>
+    <p className="text-xs text-muted-foreground">{label}</p>
+    <p className="text-sm lg:text-base font-semibold text-foreground">{value}</p>
   </div>
 ));
 
@@ -453,13 +452,13 @@ export default function HospitalManagementPage() {
     return hospitals
       .filter(hospital => {
         const matchesSearch = hospital.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                             hospital.location.toLowerCase().includes(searchQuery.toLowerCase());
+          hospital.location.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesStatus = selectedStatus === 'all' || hospital.status === selectedStatus;
         const matchesRegion = selectedRegion === 'all' || hospital.location === selectedRegion;
         return matchesSearch && matchesStatus && matchesRegion;
       })
       .sort((a, b) => {
-        switch(sortBy) {
+        switch (sortBy) {
           case 'name': return a.name.localeCompare(b.name);
           case 'occupancy': return b.occupancy - a.occupancy;
           case 'revenue': return b.revenue - a.revenue;
@@ -484,42 +483,42 @@ export default function HospitalManagementPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-50 to-slate-100">
+    <main className="min-h-screen bg-background text-foreground bg-linear-to-br from-background via-muted/20 to-muted/40">
       <div className="max-w-[1920px] mx-auto p-4 lg:p-6 xl:p-8">
-        
+
         {/* Header */}
         <header className="mb-4 lg:mb-6 xl:mb-8">
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-4 mb-4">
             <div>
-              <p className="text-xs lg:text-sm font-semibold text-blue-600 tracking-wider mb-1 lg:mb-2">
+              <p className="text-xs lg:text-sm font-semibold text-primary tracking-wider mb-1 lg:mb-2">
                 SAAS ADMIN PORTAL
               </p>
-              <h1 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-slate-900 mb-1 lg:mb-2">
+              <h1 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-foreground mb-1 lg:mb-2">
                 Hospital Network Management
               </h1>
-              <p className="text-sm lg:text-base text-slate-600">
+              <p className="text-sm lg:text-base text-muted-foreground">
                 Real-time monitoring across {hospitals.length} healthcare facilities
               </p>
             </div>
-            
+
             <div className="flex gap-2 lg:gap-3 flex-wrap">
-              <button className="px-4 lg:px-6 py-2 lg:py-3 bg-blue-600 text-white rounded-xl 
-                               text-sm lg:text-base font-semibold hover:bg-blue-700 
-                               transform hover:-translate-y-0.5 transition-all duration-200
-                               shadow-lg hover:shadow-xl flex items-center gap-2">
+              <button className="px-4 lg:px-6 py-2 lg:py-3 bg-primary text-primary-foreground rounded-xl 
+                                text-sm lg:text-base font-semibold hover:bg-primary/90 
+                                transform hover:-translate-y-0.5 transition-all duration-200
+                                shadow-lg hover:shadow-xl flex items-center gap-2">
                 <span className="text-base lg:text-lg">➕</span>
                 <span className="hidden sm:inline">Add Hospital</span>
               </button>
-              <button className="px-4 lg:px-6 py-2 lg:py-3 bg-white text-slate-700 rounded-xl 
-                               text-sm lg:text-base font-semibold border border-slate-200 
-                               hover:bg-slate-50 transform hover:-translate-y-0.5 
-                               transition-all duration-200 flex items-center gap-2">
+              <button className="px-4 lg:px-6 py-2 lg:py-3 bg-background text-foreground rounded-xl 
+                                text-sm lg:text-base font-semibold border border-border 
+                                hover:bg-muted/50 transform hover:-translate-y-0.5 
+                                transition-all duration-200 flex items-center gap-2">
                 <span className="text-base lg:text-lg">📊</span>
                 <span className="hidden sm:inline">Export</span>
               </button>
-              <button className="w-10 h-10 lg:w-12 lg:h-12 bg-white rounded-xl border border-slate-200 
-                               hover:bg-slate-50 transition-all duration-200 relative 
-                               flex items-center justify-center">
+              <button className="w-10 h-10 lg:w-12 lg:h-12 bg-background rounded-xl border border-border 
+                                hover:bg-muted/50 transition-all duration-200 relative 
+                                flex items-center justify-center">
                 <span className="text-lg lg:text-xl">🔔</span>
                 {(stats.criticalHospitals + stats.warningHospitals) > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 lg:w-5 lg:h-5 
@@ -538,29 +537,29 @@ export default function HospitalManagementPage() {
 
         {/* KPI Grid */}
         <section className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 lg:gap-4 mb-6 lg:mb-8">
-          <KPICard icon="🏥" label="Total Hospitals" value={hospitals.length} 
-                  trend="vs last month" trendValue="+2" trendDirection="up" />
-          <KPICard icon="🛏️" label="Total Beds" value={stats.totalBeds.toLocaleString()} 
-                  trend="capacity" trendValue="+5.2%" trendDirection="up" />
-          <KPICard icon="👥" label="Active Patients" value={stats.totalPatients.toLocaleString()} 
-                  trend="occupancy" trendValue={`${stats.avgOccupancy.toFixed(1)}%`} />
-          <KPICard icon="💰" label="Total Revenue" value={formatCurrency(stats.totalRevenue)} 
-                  trend="vs last month" trendValue="+12.4%" trendDirection="up" />
-          <KPICard icon="⚠️" label="Critical Alerts" value={stats.criticalHospitals + stats.warningHospitals} 
-                  trend="critical" trendValue={stats.criticalHospitals.toString()} trendDirection="up" />
-          <KPICard icon="⏱️" label="Avg ER Wait" value="23 min" 
-                  trend="vs yesterday" trendValue="+4" trendDirection="down" />
+          <KPICard icon="🏥" label="Total Hospitals" value={hospitals.length}
+            trend="vs last month" trendValue="+2" trendDirection="up" />
+          <KPICard icon="🛏️" label="Total Beds" value={stats.totalBeds.toLocaleString()}
+            trend="capacity" trendValue="+5.2%" trendDirection="up" />
+          <KPICard icon="👥" label="Active Patients" value={stats.totalPatients.toLocaleString()}
+            trend="occupancy" trendValue={`${stats.avgOccupancy.toFixed(1)}%`} />
+          <KPICard icon="💰" label="Total Revenue" value={formatCurrency(stats.totalRevenue)}
+            trend="vs last month" trendValue="+12.4%" trendDirection="up" />
+          <KPICard icon="⚠️" label="Critical Alerts" value={stats.criticalHospitals + stats.warningHospitals}
+            trend="critical" trendValue={stats.criticalHospitals.toString()} trendDirection="up" />
+          <KPICard icon="⏱️" label="Avg ER Wait" value="23 min"
+            trend="vs yesterday" trendValue="+4" trendDirection="down" />
         </section>
 
         {/* Regional Overview */}
-        <section className="bg-white rounded-xl lg:rounded-2xl p-4 lg:p-6 shadow-sm border border-slate-200 mb-6 lg:mb-8">
+        <section className="bg-background rounded-xl lg:rounded-2xl p-4 lg:p-6 shadow-sm border border-border mb-6 lg:mb-8">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
-            <h3 className="text-base lg:text-lg font-semibold text-slate-900">Regional Performance</h3>
-            <select 
-              className="px-3 lg:px-4 py-1.5 lg:py-2 border border-slate-200 rounded-lg 
-                       bg-white text-slate-700 text-sm focus:outline-none 
-                       focus:ring-2 focus:ring-blue-500"
-              onChange={(e) => {/* Handle time range change */}}
+            <h3 className="text-base lg:text-lg font-semibold text-foreground">Regional Performance</h3>
+            <select
+              className="px-3 lg:px-4 py-1.5 lg:py-2 border border-border rounded-lg 
+                       bg-background text-foreground text-sm focus:outline-none 
+                       focus:ring-2 focus:ring-primary"
+              onChange={(e) => {/* Handle time range change */ }}
             >
               <option value="realtime">Real-time</option>
               <option value="today">Today</option>
@@ -568,10 +567,10 @@ export default function HospitalManagementPage() {
               <option value="month">This Month</option>
             </select>
           </div>
-          
+
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 lg:gap-4">
             {REGIONS.map(region => (
-              <RegionCard 
+              <RegionCard
                 key={region.name}
                 region={region}
                 selected={selectedRegion === region.name}
@@ -587,21 +586,21 @@ export default function HospitalManagementPage() {
             {/* Search Bar */}
             <div className="flex-1 relative">
               <div className="absolute inset-y-0 left-0 pl-3 lg:pl-4 flex items-center pointer-events-none">
-                <span className="text-slate-400 text-lg">🔍</span>
+                <span className="text-muted-foreground text-lg opacity-60">🔍</span>
               </div>
               <input
                 type="text"
                 placeholder="Search hospitals by name or location..."
-                className="w-full pl-10 lg:pl-12 pr-10 py-2.5 lg:py-3 bg-white border border-slate-200 
-                         rounded-xl text-sm lg:text-base text-slate-900 placeholder-slate-400
-                         focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 lg:pl-12 pr-10 py-2.5 lg:py-3 bg-background border border-border 
+                         rounded-xl text-sm lg:text-base text-foreground placeholder-muted-foreground/60
+                         focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 value={searchQuery}
                 onChange={handleSearchChange}
               />
               {searchQuery && (
-                <button 
+                <button
                   className="absolute inset-y-0 right-0 pr-3 lg:pr-4 flex items-center 
-                           text-slate-400 hover:text-slate-600"
+                           text-muted-foreground hover:text-foreground"
                   onClick={clearSearch}
                 >
                   ✕
@@ -611,10 +610,10 @@ export default function HospitalManagementPage() {
 
             {/* Filter Controls */}
             <div className="flex gap-2 lg:gap-3 flex-wrap">
-              <select 
-                className="px-3 lg:px-4 py-2.5 lg:py-3 border border-slate-200 rounded-xl 
-                         bg-white text-slate-700 text-sm lg:text-base focus:outline-none 
-                         focus:ring-2 focus:ring-blue-500 min-w-[120px] lg:min-w-[140px]"
+              <select
+                className="px-3 lg:px-4 py-2.5 lg:py-3 border border-border rounded-xl 
+                         bg-background text-foreground text-sm lg:text-base focus:outline-none 
+                         focus:ring-2 focus:ring-primary min-w-[120px] lg:min-w-[140px]"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
               >
@@ -625,10 +624,10 @@ export default function HospitalManagementPage() {
                 <option value="critical">Critical</option>
               </select>
 
-              <select 
-                className="px-3 lg:px-4 py-2.5 lg:py-3 border border-slate-200 rounded-xl 
-                         bg-white text-slate-700 text-sm lg:text-base focus:outline-none 
-                         focus:ring-2 focus:ring-blue-500 min-w-[120px] lg:min-w-[140px]"
+              <select
+                className="px-3 lg:px-4 py-2.5 lg:py-3 border border-border rounded-xl 
+                         bg-background text-foreground text-sm lg:text-base focus:outline-none 
+                         focus:ring-2 focus:ring-primary min-w-[120px] lg:min-w-[140px]"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
               >
@@ -639,32 +638,32 @@ export default function HospitalManagementPage() {
                 <option value="alerts">Sort by Alerts</option>
               </select>
 
-              <div className="flex bg-white border border-slate-200 rounded-xl overflow-hidden">
-                <button 
+              <div className="flex bg-background border border-border rounded-xl overflow-hidden">
+                <button
                   className={`px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base font-medium 
                             transition-all duration-200
-                            ${viewMode === 'grid' 
-                              ? 'bg-blue-600 text-white' 
-                              : 'bg-white text-slate-600 hover:bg-slate-50'}`}
+                            ${viewMode === 'grid'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-background text-muted-foreground hover:bg-muted/50'}`}
                   onClick={() => setViewMode('grid')}
                 >
                   ⊞ Grid
                 </button>
-                <button 
+                <button
                   className={`px-3 lg:px-4 py-2.5 lg:py-3 text-sm lg:text-base font-medium 
                             transition-all duration-200
-                            ${viewMode === 'list' 
-                              ? 'bg-blue-600 text-white' 
-                              : 'bg-white text-slate-600 hover:bg-slate-50'}`}
+                            ${viewMode === 'list'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-background text-muted-foreground hover:bg-muted/50'}`}
                   onClick={() => setViewMode('list')}
                 >
                   ≡ List
                 </button>
               </div>
 
-              <button 
-                className="lg:hidden px-4 py-2.5 bg-white border border-slate-200 rounded-xl 
-                         text-slate-600 hover:bg-slate-50 transition-colors"
+              <button
+                className="lg:hidden px-4 py-2.5 bg-background border border-border rounded-xl 
+                         text-muted-foreground hover:bg-muted/50 transition-colors"
                 onClick={() => setIsFiltersVisible(!isFiltersVisible)}
               >
                 {isFiltersVisible ? 'Hide Filters' : 'Show Filters'}
@@ -675,26 +674,26 @@ export default function HospitalManagementPage() {
           {/* Active Filters */}
           {(selectedStatus !== 'all' || selectedRegion !== 'all' || searchQuery) && (
             <div className="flex flex-wrap gap-2 mt-3">
-              <span className="text-xs text-slate-500">Active filters:</span>
+              <span className="text-xs text-muted-foreground">Active filters:</span>
               {selectedStatus !== 'all' && (
-                <span className="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded-full 
-                               border border-blue-200 flex items-center gap-1">
+                <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full 
+                                border border-primary/20 flex items-center gap-1">
                   Status: {selectedStatus}
-                  <button onClick={() => setSelectedStatus('all')} className="hover:text-blue-800">✕</button>
+                  <button onClick={() => setSelectedStatus('all')} className="hover:text-primary/80">✕</button>
                 </span>
               )}
               {selectedRegion !== 'all' && (
-                <span className="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded-full 
-                               border border-blue-200 flex items-center gap-1">
+                <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full 
+                                border border-primary/20 flex items-center gap-1">
                   Region: {selectedRegion}
-                  <button onClick={() => setSelectedRegion('all')} className="hover:text-blue-800">✕</button>
+                  <button onClick={() => setSelectedRegion('all')} className="hover:text-primary/80">✕</button>
                 </span>
               )}
               {searchQuery && (
-                <span className="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded-full 
-                               border border-blue-200 flex items-center gap-1">
+                <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full 
+                                border border-primary/20 flex items-center gap-1">
                   Search: "{searchQuery}"
-                  <button onClick={clearSearch} className="hover:text-blue-800">✕</button>
+                  <button onClick={clearSearch} className="hover:text-primary/80">✕</button>
                 </span>
               )}
             </div>
@@ -703,19 +702,19 @@ export default function HospitalManagementPage() {
 
         {/* Results Count */}
         <div className="flex justify-between items-center mb-4">
-          <p className="text-sm text-slate-600">
-            Showing <span className="font-semibold text-slate-900">{filteredHospitals.length}</span> of{' '}
-            <span className="font-semibold text-slate-900">{hospitals.length}</span> hospitals
+          <p className="text-sm text-muted-foreground">
+            Showing <span className="font-semibold text-foreground">{filteredHospitals.length}</span> of{' '}
+            <span className="font-semibold text-foreground">{hospitals.length}</span> hospitals
           </p>
-          {loading && <span className="text-sm text-blue-600 animate-pulse">Updating...</span>}
+          {loading && <span className="text-sm text-primary animate-pulse">Updating...</span>}
         </div>
 
         {/* Hospital Grid/List */}
-        <section className={`grid ${viewMode === 'grid' 
-          ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4' 
+        <section className={`grid ${viewMode === 'grid'
+          ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4'
           : 'grid-cols-1'} gap-4 lg:gap-6 mb-8`}>
           {filteredHospitals.map(hospital => (
-            <HospitalCard 
+            <HospitalCard
               key={hospital.id}
               hospital={hospital}
               onClick={() => setSelectedHospital(hospital)}
@@ -725,15 +724,15 @@ export default function HospitalManagementPage() {
 
         {/* Empty State */}
         {filteredHospitals.length === 0 && (
-          <div className="text-center py-12 lg:py-16 bg-white rounded-2xl border border-slate-200">
+          <div className="text-center py-12 lg:py-16 bg-background rounded-2xl border border-border">
             <span className="text-4xl lg:text-5xl mb-4 block">🔍</span>
-            <h3 className="text-lg lg:text-xl font-semibold text-slate-900 mb-2">No hospitals found</h3>
-            <p className="text-sm lg:text-base text-slate-600 mb-4">
+            <h3 className="text-lg lg:text-xl font-semibold text-foreground mb-2">No hospitals found</h3>
+            <p className="text-sm lg:text-base text-muted-foreground mb-4">
               Try adjusting your filters or search criteria
             </p>
-            <button 
-              className="px-4 lg:px-6 py-2 lg:py-3 bg-blue-600 text-white rounded-xl 
-                       text-sm lg:text-base font-semibold hover:bg-blue-700 
+            <button
+              className="px-4 lg:px-6 py-2 lg:py-3 bg-primary text-primary-foreground rounded-xl 
+                       text-sm lg:text-base font-semibold hover:bg-primary/90 
                        transition-colors"
               onClick={() => {
                 setSearchQuery('');
@@ -749,9 +748,9 @@ export default function HospitalManagementPage() {
         {/* Load More (if applicable) */}
         {filteredHospitals.length < hospitals.length && filteredHospitals.length > 0 && (
           <div className="text-center mt-6 lg:mt-8">
-            <button className="px-6 lg:px-8 py-2.5 lg:py-3 bg-white border border-slate-200 
-                             rounded-xl text-sm lg:text-base font-semibold text-slate-700 
-                             hover:bg-slate-50 transition-colors shadow-sm hover:shadow">
+            <button className="px-6 lg:px-8 py-2.5 lg:py-3 bg-background border border-border 
+                             rounded-xl text-sm lg:text-base font-semibold text-foreground 
+                             hover:bg-muted/50 transition-colors shadow-sm hover:shadow">
               Load More Hospitals
             </button>
           </div>
@@ -759,22 +758,13 @@ export default function HospitalManagementPage() {
 
         {/* Hospital Detail Modal */}
         {selectedHospital && (
-          <HospitalDetailModal 
+          <HospitalDetailModal
             hospital={selectedHospital}
             onClose={() => setSelectedHospital(null)}
           />
         )}
       </div>
 
-      <style jsx global>{`
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.8; }
-        }
-        .animate-pulse-slow {
-          animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-      `}</style>
     </main>
   );
 }
@@ -790,152 +780,116 @@ const HospitalDetailModal = memo(({ hospital, onClose }: { hospital: Hospital; o
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div 
-        className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto 
-                   shadow-2xl transform scale-100 animate-in fade-in duration-300"
+    <div className="fixed inset-0 bg-background/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
+      <div
+        className="bg-background rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto 
+                   shadow-2xl transform scale-100 animate-in fade-in zoom-in duration-300 border border-border"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="sticky top-0 bg-white border-b border-slate-200 p-4 lg:p-6 
-                      flex justify-between items-center">
+        <div className="sticky top-0 bg-background/80 backdrop-blur-sm border-b border-border p-4 lg:p-6 
+                      flex justify-between items-center z-10">
           <div>
-            <h2 className="text-xl lg:text-2xl font-bold text-slate-900">{hospital.name}</h2>
-            <p className="text-sm text-slate-600">{hospital.location}</p>
+            <h2 className="text-xl lg:text-2xl font-bold text-foreground">{hospital.name}</h2>
+            <p className="text-sm text-muted-foreground">{hospital.location} · {hospital.type}</p>
           </div>
-          <button 
-            className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg hover:bg-slate-100 
-                     transition-colors flex items-center justify-center text-slate-600"
+          <button
+            className="w-10 h-10 lg:w-12 lg:h-12 rounded-xl hover:bg-muted/50 transition-colors 
+                     flex items-center justify-center text-muted-foreground"
             onClick={onClose}
           >
             ✕
           </button>
         </div>
-        
-        {/* Modal Body */}
+
         <div className="p-4 lg:p-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
-            
-            {/* Hospital Information */}
-            <div className="bg-slate-50 rounded-xl p-4 lg:p-5">
-              <h4 className="font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="text-blue-600">🏥</span> Hospital Information
-              </h4>
-              <div className="space-y-2">
-                <InfoRow label="Type" value={hospital.type} />
-                <InfoRow label="Status" value={hospital.status.toUpperCase()} 
-                        valueClass={hospital.status === 'critical' ? 'text-red-600 font-bold' : ''} />
-                <InfoRow label="Last Updated" value={hospital.lastUpdated} />
-                <InfoRow label="Department's" value={`${hospital.departments.length} departments`} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+            {/* Left Column: Stats & Alerts */}
+            <div className="space-y-4 lg:space-y-6">
+              <div className="bg-muted/20 rounded-xl p-4 border border-border">
+                <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span>📊</span> Operational Metrics
+                </h4>
+                <div className="grid grid-cols-2 gap-4">
+                  <DetailStat label="Beds" value={hospital.beds} />
+                  <DetailStat label="Occupancy" value={`${hospital.occupancy}%`} />
+                  <DetailStat label="Patients" value={hospital.patients} />
+                  <DetailStat label="Staff" value={hospital.staff} />
+                  <DetailStat label="ER Wait" value={`${hospital.erWaitTime}m`} />
+                  <DetailStat label="Incidents" value={hospital.incidents} />
+                </div>
               </div>
-            </div>
 
-            {/* Capacity Metrics */}
-            <div className="bg-slate-50 rounded-xl p-4 lg:p-5">
-              <h4 className="font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="text-blue-600">📊</span> Capacity Metrics
-              </h4>
-              <div className="space-y-4">
-                <MetricBar label="Bed Occupancy" value={hospital.occupancy} color="blue" />
-                <MetricBar label="Staff Utilization" value={78} color="green" />
-                <MetricBar label="Equipment Usage" value={82} color="yellow" />
-                <MetricBar label="ICU Capacity" value={hospital.status === 'critical' ? 95 : 82} color="red" />
-              </div>
-            </div>
-
-            {/* Financial Overview */}
-            <div className="bg-slate-50 rounded-xl p-4 lg:p-5">
-              <h4 className="font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="text-blue-600">💰</span> Financial Overview
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <StatCard label="Monthly Revenue" value={formatCurrency(hospital.revenue)} />
-                <StatCard label="Insurance Claims" value="$842K" />
-                <StatCard label="Pending Payments" value="$124K" />
-                <StatCard label="YTD Revenue" value={formatCurrency(hospital.revenue * 8)} />
-                <StatCard label="Operating Cost" value="$4.2M" />
-                <StatCard label="Profit Margin" value="18.4%" />
-              </div>
-            </div>
-
-            {/* Staff & Resources */}
-            <div className="bg-slate-50 rounded-xl p-4 lg:p-5">
-              <h4 className="font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="text-blue-600">👥</span> Staff & Resources
-              </h4>
-              <div className="grid grid-cols-2 gap-3">
-                <StatCard label="Total Staff" value={hospital.staff.toLocaleString()} />
-                <StatCard label="Doctors" value={Math.round(hospital.staff * 0.25).toLocaleString()} />
-                <StatCard label="Nurses" value={Math.round(hospital.staff * 0.45).toLocaleString()} />
-                <StatCard label="Support" value={Math.round(hospital.staff * 0.3).toLocaleString()} />
-                <StatCard label="Available Beds" value={hospital.beds - hospital.patients} />
-                <StatCard label="ER Wait Time" value={`${hospital.erWaitTime} min`} />
-              </div>
-            </div>
-
-            {/* Departments */}
-            <div className="bg-slate-50 rounded-xl p-4 lg:p-5">
-              <h4 className="font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="text-blue-600">🏛️</span> Departments
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {hospital.departments.map(dept => (
-                  <span key={dept} className="px-3 py-1.5 bg-white text-slate-700 
-                                           rounded-full text-xs lg:text-sm border border-slate-200
-                                           hover:bg-blue-50 hover:border-blue-200 transition-colors">
-                    {dept}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Active Alerts */}
-            <div className="bg-slate-50 rounded-xl p-4 lg:p-5 lg:col-span-2">
-              <h4 className="font-semibold text-slate-900 mb-3 flex items-center gap-2">
-                <span className="text-blue-600">⚠️</span> Active Alerts ({hospital.alerts.length})
-              </h4>
-              <div className="space-y-2">
-                {hospital.alerts.map((alert, idx) => (
-                  <div key={idx} className={`flex items-center gap-3 p-3 bg-white rounded-lg
-                                           border-l-4 ${alert.type === 'critical' ? 'border-l-red-500' :
-                                             alert.type === 'warning' ? 'border-l-yellow-500' :
-                                             'border-l-blue-500'}`}>
-                    <span className="text-lg">
-                      {alert.type === 'critical' ? '🔴' : alert.type === 'warning' ? '🟡' : '🔵'}
-                    </span>
-                    <span className="flex-1 text-sm text-slate-700">{alert.message}</span>
-                    <span className="text-xs text-slate-400">{alert.time}</span>
-                    <button className="px-3 py-1 bg-blue-600 text-white text-xs 
-                                     rounded-lg hover:bg-blue-700 transition-colors">
-                      Resolve
-                    </button>
+              <div className="bg-muted/20 rounded-xl p-4 border border-border">
+                <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span>⚠️</span> Active Alerts
+                </h4>
+                {hospital.alerts.length > 0 ? (
+                  <div className="space-y-2">
+                    {hospital.alerts.map((alert, idx) => (
+                      <div key={idx} className={`p-3 rounded-lg border flex items-start gap-3
+                        ${alert.type === 'critical' ? 'bg-red-500/10 border-red-500/20 text-red-600' :
+                          alert.type === 'warning' ? 'bg-yellow-500/10 border-yellow-500/20 text-yellow-600' :
+                            'bg-blue-500/10 border-blue-500/20 text-blue-600'}`}>
+                        <span className="mt-0.5">{alert.type === 'critical' ? '🔴' : alert.type === 'warning' ? '🟡' : '🔵'}</span>
+                        <div className="flex-1">
+                          <p className="text-sm font-semibold">{alert.message}</p>
+                          <p className="text-xs opacity-70">{alert.time}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                ) : (
+                  <p className="text-sm text-muted-foreground italic">No active alerts</p>
+                )}
+              </div>
+            </div>
+
+            {/* Right Column: Departments & Details */}
+            <div className="space-y-4 lg:space-y-6">
+              <div className="bg-muted/20 rounded-xl p-4 border border-border">
+                <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span>🏥</span> Departments
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {hospital.departments.map(dept => (
+                    <span key={dept} className="px-3 py-1 bg-background border border-border rounded-full text-xs font-medium">
+                      {dept}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-muted/20 rounded-xl p-4 border border-border">
+                <h4 className="font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span>💰</span> Financial Summary
+                </h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Current Revenue</span>
+                    <span className="font-bold text-foreground">{formatCurrency(hospital.revenue)}</span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Projected Margin</span>
+                    <span className="font-bold text-green-500">+12.4%</span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">Billing Status</span>
+                    <span className="font-bold text-blue-500">Processing</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <button className="flex-1 py-3 bg-primary text-primary-foreground rounded-xl font-bold hover:bg-primary/90 transition-all">
+                  Deep Dive Analysis
+                </button>
+                <button className="px-6 py-3 border border-border rounded-xl font-bold hover:bg-muted/50 transition-all text-foreground">
+                  Export
+                </button>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Modal Footer */}
-        <div className="sticky bottom-0 bg-white border-t border-slate-200 p-4 lg:p-6 
-                      flex flex-col sm:flex-row gap-2 sm:gap-3 justify-end">
-          <button className="px-4 lg:px-6 py-2 lg:py-2.5 bg-slate-100 text-slate-700 
-                           rounded-lg text-sm lg:text-base font-medium hover:bg-slate-200 
-                           transition-colors order-2 sm:order-1">
-            View Full Dashboard
-          </button>
-          <button className="px-4 lg:px-6 py-2 lg:py-2.5 bg-blue-600 text-white 
-                           rounded-lg text-sm lg:text-base font-medium hover:bg-blue-700 
-                           transition-colors order-1 sm:order-2">
-            Contact Administrator
-          </button>
-          {hospital.status === 'critical' && (
-            <button className="px-4 lg:px-6 py-2 lg:py-2.5 bg-red-600 text-white 
-                             rounded-lg text-sm lg:text-base font-medium hover:bg-red-700 
-                             transition-colors animate-pulse-slow order-3">
-              Emergency Override
-            </button>
-          )}
         </div>
       </div>
     </div>
@@ -944,41 +898,9 @@ const HospitalDetailModal = memo(({ hospital, onClose }: { hospital: Hospital; o
 
 HospitalDetailModal.displayName = 'HospitalDetailModal';
 
-const InfoRow = ({ label, value, valueClass = '' }: { label: string; value: string; valueClass?: string }) => (
-  <div className="flex justify-between py-2 border-b border-slate-200 last:border-0">
-    <span className="text-sm text-slate-600">{label}:</span>
-    <strong className={`text-sm text-slate-900 ${valueClass}`}>{value}</strong>
-  </div>
-);
-
-const MetricBar = ({ label, value, color }: { label: string; value: number; color: string }) => {
-  const colorClasses = {
-    blue: 'bg-blue-600',
-    green: 'bg-green-500',
-    yellow: 'bg-yellow-500',
-    red: 'bg-red-500'
-  };
-  
-  return (
-    <div>
-      <div className="flex justify-between text-sm mb-1">
-        <span className="text-slate-600">{label}</span>
-        <span className="font-semibold text-slate-900">{value}%</span>
-      </div>
-      <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
-        <div 
-          className={`h-full ${colorClasses[color as keyof typeof colorClasses]} 
-                     rounded-full transition-all duration-500 ease-out`}
-          style={{ width: `${value}%` }}
-        />
-      </div>
-    </div>
-  );
-};
-
-const StatCard = ({ label, value }: { label: string; value: string | number }) => (
-  <div className="bg-white rounded-lg p-3 text-center border border-slate-200">
-    <span className="text-xs text-slate-500 block mb-1">{label}</span>
-    <strong className="text-sm lg:text-base text-slate-900">{value}</strong>
+const DetailStat = ({ label, value }: { label: string; value: string | number }) => (
+  <div className="bg-background p-2 px-3 rounded-lg border border-border">
+    <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">{label}</p>
+    <p className="text-lg font-bold text-foreground">{value}</p>
   </div>
 );

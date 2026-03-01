@@ -2,6 +2,7 @@
 
 import React from "react";
 import HillsCareLogo from "./HillsCareLogo";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
     onSignInClick: () => void;
@@ -25,9 +26,10 @@ export default function LandingHeader({ onSignInClick }: HeaderProps) {
         right: 0,
         zIndex: 1000,
         padding: "1rem 2rem",
-        backgroundColor: isScrolled ? "rgba(255, 255, 255, 0.95)" : "transparent",
+        backgroundColor: isScrolled ? "hsl(var(--background) / 0.95)" : "transparent",
         backdropFilter: isScrolled ? "blur(10px)" : "none",
-        boxShadow: isScrolled ? "0 2px 20px rgba(0, 0, 0, 0.05)" : "none",
+        boxShadow: isScrolled ? "0 2px 20px rgba(0, 0, 0, 0.1)" : "none",
+        borderBottom: isScrolled ? "1px solid hsl(var(--border))" : "none",
         transition: "all 0.3s ease",
         display: "flex",
         justifyContent: "center",
@@ -48,7 +50,7 @@ export default function LandingHeader({ onSignInClick }: HeaderProps) {
     };
 
     const linkStyle: React.CSSProperties = {
-        color: "#0f2233",
+        color: "hsl(var(--foreground))",
         textDecoration: "none",
         fontWeight: 600,
         fontSize: "0.95rem",
@@ -56,15 +58,15 @@ export default function LandingHeader({ onSignInClick }: HeaderProps) {
     };
 
     const btnStyle: React.CSSProperties = {
-        backgroundColor: "#0056b3",
-        color: "#fff",
+        backgroundColor: "hsl(var(--primary))",
+        color: "hsl(var(--primary-foreground))",
         padding: "0.6rem 1.25rem",
-        borderRadius: "0.75rem",
+        borderRadius: "var(--radius)",
         border: "none",
         fontWeight: 700,
         fontSize: "0.9rem",
         transition: "transform 0.2s ease, box-shadow 0.2s ease",
-        boxShadow: "0 4px 12px rgba(0, 86, 179, 0.2)",
+        boxShadow: "0 4px 12px hsla(var(--primary) / 0.2)",
         cursor: "pointer",
     };
 
@@ -77,6 +79,7 @@ export default function LandingHeader({ onSignInClick }: HeaderProps) {
                 <nav style={navStyle}>
                     <a href="#features" style={linkStyle}>Features</a>
                     <a href="#about" style={linkStyle}>About</a>
+                    <ThemeToggle />
                     <button onClick={onSignInClick} style={btnStyle}>Sign In</button>
                 </nav>
             </div>
